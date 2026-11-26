@@ -4,21 +4,36 @@ using System;
 
 public abstract class GenericPlayer : MonoBehaviour
 {
+    public enum UpgradableStats{
+        moveSpeed,
+        firerate,
+        reloadSpeed,
+        damage,
+        health,
+        heal,
+        dodge,
+        xpGain,
+        luck,
+        abilityCd,
+        xpPickupRange,
+        projectileCapacity,
+        projectileRange,
+        projectilePen
+    }
+
     //Alap statisztikak (amelyek majd a szazalekos alapon lesznek novelne)
     [SerializeField]
-    protected float speed_base, /*firerate_base, reload_base,*/ hp_base, heal_base;
+    protected float speed_base, hp_base, heal_base;
 
     //Bonusz statisztikak
-    protected int speed_bonus = 100, firerate_bonus = 100, reload_bonus = 100, damage_bonus = 100, hp_bonus = 100, heal_bonus = 100;
+    protected int speed_bonus = 100, firerate_bonus = 100, reload_bonus = 100, damage_bonus = 100, hp_bonus = 100, heal_bonus = 100, abilityCd_bonus = 100, xpPickupRange_bonus = 100, ammoRangeBonus = 100;
 
     //Alap statisztikak (amik nem szazalekosan lesznek novelne)
     [SerializeField]
     protected int dodge = 0;     //annak az eselye hogy a jatekos megusszon egy sebzest (max: 100)
     protected float xpGain = 1;    //szorzo a jatekos altal felvett tapasztalati pontokra 
     protected int luck = 0;        //befolyasolja a fejlesztesi valasztasok soran elerheto opciok minoseget es egy picit megnoveli a kiteres eselyet is
-    protected int ammoCapacityBonus = 0, ammoPenetrationBonus = 0; 
-
-    protected int maxAmmo; // TODO majd ki kell torolni
+    protected int ammoCapacityBonus = 0, ammoPenetrationBonus = 0;
 
     public float GetHp()
     {
@@ -86,6 +101,33 @@ public abstract class GenericPlayer : MonoBehaviour
         damage_bonus += bonus;
     }
 
+    public int GetAbilityCdBonus()
+    {
+        return abilityCd_bonus;
+    }
+    public void AddAbilityCdBonus(int bonus)
+    {
+        abilityCd_bonus -= bonus;
+    }
+
+    public int GetXpPickupRangeBonus()
+    {
+        return xpPickupRange_bonus;
+    }
+    public void AddXpPickupRangeBonus(int bonus)
+    {
+        xpPickupRange_bonus += bonus;
+    }
+
+    public int GetAmmoRangeBonus()
+    {
+        return ammoRangeBonus;
+    }
+    public void AddAmmoRangeBonus(int bonus)
+    {
+        ammoRangeBonus += bonus;
+    }
+
     public int GetDodge()
     {
         return dodge;
@@ -135,45 +177,54 @@ public abstract class GenericPlayer : MonoBehaviour
         ammoPenetrationBonus += bonus;
     }
 
-    public void AddBoostByName(string statName, int bonus)
+    public void AddBoostByName(UpgradableStats stat, int bonus)
     {
-        switch(statName.ToLower())
+        switch(stat)
         {
-            case "damage":
+            case UpgradableStats.damage:
                 AddDamageBonus(bonus);
                 break;
-            case "health":
+            case UpgradableStats.health:
                 AddHpBonus(bonus);
                 break;
-            case "move speed":
+            case UpgradableStats.moveSpeed:
                 AddSpeedBonus(bonus);
                 break;
-            case "fire rate":
+            case UpgradableStats.firerate:
                 AddFirerateBonus(bonus);
                 break;
-            case "reload speed":
+            case UpgradableStats.reloadSpeed:
                 AddReloadBonus(bonus);
                 break;
-            case "heal":
+            case UpgradableStats.heal:
                 AddHealBonus(bonus);
                 break;
-            case "dodge":
+            case UpgradableStats.dodge:
                 AddDodgeBonus(bonus);
                 break;
-            case "xp gain":
+            case UpgradableStats.xpGain:
                 AddXpGainBonus(bonus);
                 break;
-            case "luck":
+            case UpgradableStats.luck:
                 AddLuckBonus(bonus);
                 break;
-            case "ammo capacity":
+            case UpgradableStats.projectileCapacity:
                 AddAmmoCapacityBonus(bonus);
                 break;
-            case "ammo penetration":
+            case UpgradableStats.projectilePen:
                 AddAmmoPenetraionBonus(bonus);
                 break;
+            case UpgradableStats.abilityCd:
+                AddAbilityCdBonus(bonus);
+                break;
+            case UpgradableStats.xpPickupRange:
+                AddXpPickupRangeBonus(bonus);
+                break;
+            case UpgradableStats.projectileRange:
+                AddAmmoRangeBonus(bonus);
+                break;
             default:
-                Debug.LogError("Nem letezeo player statisztika kerult novelesre. Keresett statisztika: " + statName);
+                Debug.LogError("Nem letezeo player statisztika kerult novelesre. Keresett statisztika: " + stat);
                 break;
         }
     }
@@ -193,7 +244,6 @@ public abstract class GenericPlayer : MonoBehaviour
     private GameObject dodgeTextPrefab;
 
     protected GameObject crosshair;
-    private int currentAmmo;
     protected bool invincible = false;
     protected Rigidbody2D rb2D;
     protected Vector2 movement;
@@ -217,7 +267,6 @@ public abstract class GenericPlayer : MonoBehaviour
         crosshair = GameObject.Find("Crosshair");
         gameCanvas = GameObject.Find("GameCanvas").transform;
         
-        currentAmmo = maxAmmo;
         currentHp = GetHp();
 
         StartCoroutine(Heal());
@@ -276,7 +325,7 @@ public abstract class GenericPlayer : MonoBehaviour
     public abstract void Ability();
 
     protected IEnumerator ResetAbilityCd() {
-        yield return new WaitForSeconds(abilityCdTime);
+        yield return new WaitForSeconds(abilityCdTime * abilityCd_bonus / 100);
 
         abilityOnCd = false;
     }

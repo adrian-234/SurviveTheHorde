@@ -9,13 +9,11 @@ public class Bullet : GenericDamage
     public int penetration;
     private Vector3 startPos; //Az a pozicio ahonnan kilottek a lovedeket
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         startPos = transform.position;
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (Vector3.Distance(startPos, transform.position) >= range)
@@ -31,15 +29,14 @@ public class Bullet : GenericDamage
         //player lovedekei
         if ((targetType == Targets.Enemy || targetType == Targets.All) && collision.CompareTag("Enemy"))
         {
-            if (--penetration > 0)
-            {
-                GenericEnemy enemy = collision.GetComponent<GenericEnemy>();
-                if (enemy && enemy.hp > damage) {
-                    Vector3 knockbackDirection = knockback * (collision.transform.position - transform.position).normalized;
-                    collision.transform.Translate(knockbackDirection, Space.World);
-                    transform.Translate(knockbackDirection, Space.World);
-                }
-            } else {
+            GenericEnemy enemy = collision.GetComponent<GenericEnemy>();
+            if (enemy && enemy.hp > damage) {
+                Vector3 knockbackDirection = knockback * (collision.transform.position - transform.position).normalized;
+                collision.transform.Translate(knockbackDirection, Space.World);
+                transform.Translate(knockbackDirection, Space.World);
+            }
+
+            if (--penetration == 0) {
                 DestroySelf();
             }
         }

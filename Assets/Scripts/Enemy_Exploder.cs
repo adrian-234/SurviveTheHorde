@@ -1,6 +1,4 @@
 using System.Collections;
-using System.Runtime.InteropServices;
-using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 
 public class Enemy_Exploder : GenericEnemy
@@ -46,6 +44,7 @@ public class Enemy_Exploder : GenericEnemy
     IEnumerator Explode()
     {
         speed = 0;
+        gameObject.GetComponent<Rigidbody2D>().AddForce(-rb.linearVelocity * rb.mass, ForceMode2D.Impulse);
         yield return new WaitForSeconds(detontationTime);
 
         ExplosionController explosionInstance = Instantiate(explosion, transform.position, explosion.transform.rotation).GetComponent<ExplosionController>();

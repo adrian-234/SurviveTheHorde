@@ -26,6 +26,7 @@ public class Weapon_Basic : GenericWeapon
             currentAmmo--;
             bullet.damage *= player.GetDamageBonus() / 100.0f;
             bullet.penetration += player.GetAmmoPenetrationBonus();
+            bullet.range *= player.GetAmmoRangeBonus() / 100.0f;
         }
     }
 }

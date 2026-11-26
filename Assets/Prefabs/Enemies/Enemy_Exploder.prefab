@@ -108,7 +108,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Exploder
   damage: 1.5
-  knockback: 0
   targetType: 2
   speed: 6
   hp: 8
@@ -118,7 +117,7 @@ MonoBehaviour:
   detontationDistance: 30
   detontationTime: 0.8
   explosionDamage: 5
-  explosionSize: 35
+  explosionSize: 13
   explosion: {fileID: 3465585070349356343, guid: e977f2a54954e81458683f41f7055454, type: 3}
 --- !u!50 &4757377803194465701
 Rigidbody2D:

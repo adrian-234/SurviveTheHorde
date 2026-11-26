@@ -6,8 +6,9 @@ using TMPro;
 
 public class UIManager : MonoBehaviour
 {
-    public GameObject levelUpContainer, pauseMenu, gameoverScreen;
+    public GameObject levelUpContainer, dropboxContainer, pauseMenu, gameoverScreen;
     public List<GameObject> levelUpCards;
+    public List<GameObject> dropboxCards;
     public bool paused = false;
     public int killCounter, abilityCounter = 0;
     public int killCoinValue, LevelupCoinValue, abilityCoinValue, bossCoinValue;
@@ -17,7 +18,13 @@ public class UIManager : MonoBehaviour
     private DataManager dataManager;
     private GameObject xpBar, hpBar, hpBarBg, timer, powerUpIcon;
     private TextMeshProUGUI currentLevelText, damageText, mSpeedText, fRateText, rSpeedText, hpText, healText, dodgeText, luckText, xpText;
+    private GameObject dropboxToBeDestroyed;
+
     private int elapsedTime = 0;    //Kor kezdete eltelt ido masodpercben
+    public int GetElapsedTime()
+    {
+        return elapsedTime;
+    }
 
     void Start()
     {
@@ -36,7 +43,7 @@ public class UIManager : MonoBehaviour
         timer = GameObject.Find("Timer");
         powerUpIcon = GameObject.Find("PowerUpIcon");
 
-        StartCoroutine(UpdateTimer());
+        InvokeRepeating(nameof(UpdateTimer), 1f, 1f);
     }
 
     void Update()
@@ -133,29 +140,24 @@ public class UIManager : MonoBehaviour
         powerUpIcon.SetActive(!player.abilityOnCd); // TODO ez is lehetne event alapu es csak akkor lenne frissitva ha tenyleges valtozas lenne
     }
 
-    IEnumerator UpdateTimer()
+    void UpdateTimer()
     {
-        while (true)
-        {
-            yield return new WaitForSeconds(1);
+        int minute = elapsedTime / 60;
+        int sec = elapsedTime % 60;
+        
+        string timerStr = "";
+        if (minute < 10)
+            timerStr += "0";
+        timerStr += minute;
 
-            int minute = elapsedTime / 60;
-            int sec = elapsedTime % 60;
-            
-            string timerStr = "";
-            if (minute < 10)
-                timerStr += "0";
-            timerStr += minute;
+        timerStr += ":";
 
-            timerStr += ":";
+        if (sec < 10)
+            timerStr += "0";
+        timerStr += sec;
 
-            if (sec < 10)
-                timerStr += "0";
-            timerStr += sec;
-
-            timer.GetComponent<TextMeshProUGUI>().text = timerStr;
-            elapsedTime++;
-        }
+        timer.GetComponent<TextMeshProUGUI>().text = timerStr;
+        elapsedTime++;
     }
 
     public void LevelUpScreen()
@@ -169,17 +171,38 @@ public class UIManager : MonoBehaviour
         if (player.GetLuck() < 20)
             stop--;
 
+        levelUpContainer.SetActive(true); // TODO ez jobb lenne a for után
         for (int i = 0; i < stop; i++)
         {
             levelUpCards[i].GetComponent<LevelupCardController>().RefreshCard();
         }
-
-        levelUpContainer.SetActive(true);
     }
 
     public void LevelUpScreenEnd()
     {
         levelUpContainer.SetActive(false);
+        UnpauseGame();
+    }
+
+    public void DropboxScreen(GameObject dropboxToBeDestroyed)
+    {
+        PauseGame();
+        dropboxContainer.SetActive(true); // TODO ez jobb lenne a for után
+        for (int i = 0; i < dropboxCards.Count; i++)
+        {
+            dropboxCards[i].GetComponent<DropboxCardController>().RefreshCard();
+        }
+        this.dropboxToBeDestroyed = dropboxToBeDestroyed; 
+    }
+
+    public void DropboxScreenEnd()
+    {
+        dropboxContainer.SetActive(false);
+        if(dropboxToBeDestroyed)
+        {
+            Destroy(dropboxToBeDestroyed);
+            dropboxToBeDestroyed = null;
+        }
         UnpauseGame();
     }
 

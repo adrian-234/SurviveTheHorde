@@ -6,6 +6,7 @@ using System.Collections.Generic;
 public struct LevelUpOption
 {
     public string name;
+    public GenericPlayer.UpgradableStats stat;
     public int commonValue, uncommonValue, rareValue, legendaryValue;
     public Sprite imgSrc;
 }

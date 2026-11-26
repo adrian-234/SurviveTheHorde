@@ -29,6 +29,7 @@ public class Weapon_BasicWSpread : GenericWeapon
             Bullet bullet = Instantiate(projectile, transform.position, Quaternion.AngleAxis(angle + spread, Vector3.forward)).GetComponent<Bullet>();
             bullet.damage *= player.GetDamageBonus() / 100.0f;
             bullet.penetration += player.GetAmmoPenetrationBonus();
+            bullet.range *= player.GetAmmoRangeBonus() / 100.0f;
         }
     }
 }

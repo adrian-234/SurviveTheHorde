@@ -19,25 +19,36 @@ public struct SpawnWave //Azt tarolja, hogy egy ellenfel tipust mikortol es medd
 
 public class GameManager : MonoBehaviour
 {
-    private DataManager dataManager;
-    private GameObject player;
-    public List<GameObject> characters; //Kulonbozo jatekos karakerek prefabjei
-    public List<GameObject> weapons; // Kulonbozo fegyverek prefabjei
+    [Header("Enemy spawn parameters")]
     public List<EnemyType> enemies;     //Kulonbozo ellenfelekhez tartozo prefabek (nev - gameobject formaban)
     public List<SpawnWave> spawnMap;    //Ez a lista tarolja, hogy mikor melyik ellenfelet lehet spawnolni es mennyit. spawnStart mezo erteke szerint novekvo sorrenben kell lennie
     public float enemyScaleFactor;      //Ennyivel erosodnek az ellensegek minden perc utan
-    public int mapWidth, mapHeight;
-
-    private int elapsedTime = 0;    //Kor kezdete eltelt ido masodpercben
-
+    [SerializeField] private float enemySpawnCd;
+    [SerializeField] private int enemySpawnDist;
     private List<int> currentWaves = new(); //Ez a lista azert van, hogy konyebben es gyorsabban lehessen veletlen szeruen valasztani a lespawnolhato enemyk kozul
     private int lastWaveIndex = 0;  //Annak az elemnek az indexe a spawnMap listabol ami meg nem kerult bele a currentWaves-be
+    private static WaitForSeconds _enemySpawnCd;
+
+    [Header("Dropbox spawn parameters")]
+    [SerializeField] private GameObject dropboxPrefab;
+    [SerializeField] private float dropboxSpawnCd;
+    [SerializeField] private int dropboxSpawnDist;
+    [SerializeField] private int dropboxLimit;
+    private static WaitForSeconds _dropboxSpawnCd;
+
+    [Header("Etc.")]
+    public List<GameObject> characters; //Kulonbozo jatekos karakerek prefabjei
+    public List<GameObject> weapons; // Kulonbozo fegyverek prefabjei
+    public int mapWidth, mapHeight;    
+    private DataManager dataManager;
+    private UIManager UIManager;
+    private GameObject player;
     
-    private static readonly WaitForSeconds SpawnCd = new(2.5f);
 
     void Start()
     {
         Time.timeScale = 1; //Biztosagi okokbol, mert ha kilep a jatekos a pause menuvel kilep es vissza jon egy uj korben akkor a timeScale 0 marad amikor vissza jon
+        UIManager = FindFirstObjectByType<UIManager>();
 
         dataManager = DataManager.getInstance();
         if (!dataManager) //csak a konnyebb es gyorsabb teszteles miatt kell ez az if
@@ -67,6 +78,13 @@ public class GameManager : MonoBehaviour
             gPlayer.AddSpeedBonus(permanentUpgradesData.GetUpgradeBoostByName("Move Speed"));
         }
 
+        if (_enemySpawnCd == null || _dropboxSpawnCd == null)
+        {
+            _enemySpawnCd = new(enemySpawnCd);
+            _dropboxSpawnCd = new(dropboxSpawnCd);
+        }
+
+        StartCoroutine(SpawnDropboxes());
         StartCoroutine(SpawnEnemies());
     }  
 
@@ -75,6 +93,7 @@ public class GameManager : MonoBehaviour
         while(true)
         {
             //a currentWaves lista frissetese
+            int elapsedTime = UIManager.GetElapsedTime();
             currentWaves.RemoveAll(i => spawnMap[i].spawnEnd <= elapsedTime);
             while (lastWaveIndex < spawnMap.Count && spawnMap[lastWaveIndex].spawnStart <= elapsedTime) {
                 currentWaves.Add(lastWaveIndex);
@@ -91,7 +110,7 @@ public class GameManager : MonoBehaviour
                 if (enemyPrefab != null) {
                     //tenyleges spawnolas
                     for (int i = 0; i < randEnemyCount; i++) {
-                        var enemy = Instantiate(enemyPrefab, getRandomPos(), enemyPrefab.transform.rotation).GetComponent<GenericEnemy>();
+                        var enemy = Instantiate(enemyPrefab, getRandomPos(enemySpawnDist), enemyPrefab.transform.rotation).GetComponent<GenericEnemy>();
 
                         //ellensegek felerositeso az eletelt ido alapjan 
                         float multipliyer = 1 + enemyScaleFactor * (elapsedTime / 60);
@@ -103,23 +122,29 @@ public class GameManager : MonoBehaviour
                 }
             }
             
-            yield return SpawnCd;
+            yield return _enemySpawnCd;
         }
     }
 
-    private Vector3 getRandomPos()
+    private Vector3 getRandomPos(int distance)
     {
-        int radius = 80;    //ennyire messzire spawnolnak az enemyk a playertol
         float angle = UnityEngine.Random.Range(0f, 360f) * Mathf.Deg2Rad;
-        float randX = (float)Math.Cos(angle) * radius + player.transform.position.x;
-        float randY = (float)Math.Sin(angle) * radius + player.transform.position.y;
+        float randX = (float)Math.Cos(angle) * distance + player.transform.position.x;
+        float randY = (float)Math.Sin(angle) * distance + player.transform.position.y;
 
         if (randX > mapWidth / -2 && randX < mapWidth / 2 && randY > mapHeight / -2 && randY < mapHeight / 2)
         {
             return new Vector3(randX, randY);
         } else
         {
-            return getRandomPos();
+            return getRandomPos(distance);
         }
+    }
+
+    private IEnumerator SpawnDropboxes()
+    {
+        yield return _dropboxSpawnCd;
+        Dropbox dropbox = Instantiate(dropboxPrefab, getRandomPos(dropboxSpawnDist), dropboxPrefab.transform.rotation).GetComponentInChildren<Dropbox>();
+        dropbox.Destroyed += () => StartCoroutine(SpawnDropboxes());
     }
 }
