@@ -46,6 +46,10 @@ public abstract class GenericPlayer : MonoBehaviour
     public void AddHpBonus(int bonus)
     {
         hp_bonus += bonus;
+
+        currentHp += currentHp * bonus / 100;
+
+        HpChange?.Invoke();
     }
 
     public float GetSpeed()
@@ -239,6 +243,7 @@ public abstract class GenericPlayer : MonoBehaviour
     public float abilityCdTime;
     public bool abilityOnCd = false;
     public GenericWeapon weapon;
+    public static event Action HpChange;
 
     [SerializeField]
     private GameObject dodgeTextPrefab;
@@ -309,14 +314,20 @@ public abstract class GenericPlayer : MonoBehaviour
 
     IEnumerator Heal() {
         while (true) {
-            float heal = GetHeal();
             float maxHp = GetHp();
+            if (currentHp < maxHp)
+            {
+                float heal = GetHeal();
 
-            if (currentHp + heal > maxHp) {
-                currentHp = maxHp;
-            } else {
-                currentHp += heal;
+                if (currentHp + heal > maxHp) {
+                    currentHp = maxHp;
+                } else {
+                    currentHp += heal;
+                }
+
+                HpChange?.Invoke();
             }
+            
 
             yield return HealCd;
         }
@@ -333,6 +344,8 @@ public abstract class GenericPlayer : MonoBehaviour
     public void TakeDamage(float damage)
     {
         currentHp -= damage;
+
+        HpChange?.Invoke();
 
         if (currentHp <= 0)
         {
@@ -386,15 +399,28 @@ public abstract class GenericPlayer : MonoBehaviour
         {
             currentXp += collider.GetComponent<CollectibleController>().xp * xpGain;
 
-            while (currentXp >= XpNeededForLvlUp())
+            if (currentXp >= XpNeededForLvlUp())
             {
-                currentXp -= XpNeededForLvlUp();
-                currentLevel++;
-
-                UIManager.LevelUpScreen();
+                StartCoroutine(LevelUp());
             }
 
             Destroy(collider.gameObject);
+        }
+    }
+
+    IEnumerator LevelUp()
+    {
+        while (currentXp >= XpNeededForLvlUp())
+        {
+            currentXp -= XpNeededForLvlUp();
+            currentLevel++;
+
+            UIManager.LevelUpScreen();
+
+            while (Time.timeScale == 0)
+            {
+                yield return null;
+            }
         }
     }
 }

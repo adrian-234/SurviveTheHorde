@@ -12,13 +12,16 @@ public class UIManager : MonoBehaviour
     public bool paused = false;
     public int killCounter, abilityCounter = 0;
     public int killCoinValue, LevelupCoinValue, abilityCoinValue, bossCoinValue;
+    [SerializeField] private float hpBarMoveSpeed, hpBarGhostMoveSpeed, hpBarGhostDelay;
 
-    public UIManager instance;
+    private UIManager instance;
     private GenericPlayer player;
     private DataManager dataManager;
-    private GameObject xpBar, hpBar, hpBarBg, timer, powerUpIcon;
+    private GameObject timer, powerUpIcon;
+    private RectTransform xpBar, hpBar, hpBarGhost, hpBarBg;
     private TextMeshProUGUI currentLevelText, damageText, mSpeedText, fRateText, rSpeedText, hpText, healText, dodgeText, luckText, xpText;
     private GameObject dropboxToBeDestroyed;
+    private WaitForSeconds _hpBarGhostDelay;
 
     private int elapsedTime = 0;    //Kor kezdete eltelt ido masodpercben
     public int GetElapsedTime()
@@ -35,15 +38,27 @@ public class UIManager : MonoBehaviour
 
         dataManager = DataManager.getInstance();
 
+        _hpBarGhostDelay = new WaitForSeconds(hpBarGhostDelay);
+
         //Kijelzo tetejen levo ui elemek
         currentLevelText = GameObject.Find("PlayerLevel").GetComponent<TextMeshProUGUI>();
-        xpBar = GameObject.Find("XpProgressBar");
-        hpBar = GameObject.Find("CurrentHp");
-        hpBarBg = GameObject.Find("HpProgressBar");
+        xpBar = GameObject.Find("XpProgressBar").GetComponent<RectTransform>();
+        hpBar = GameObject.Find("CurrentHp").GetComponent<RectTransform>();
+        hpBarGhost = GameObject.Find("CurrentHpGhost").GetComponent<RectTransform>();
+        hpBarBg = GameObject.Find("HpProgressBar").GetComponent<RectTransform>();
         timer = GameObject.Find("Timer");
         powerUpIcon = GameObject.Find("PowerUpIcon");
 
+        GenericPlayer.HpChange += UpdateHpBar;
+
+        Cursor.visible = false;
+
         InvokeRepeating(nameof(UpdateTimer), 1f, 1f);
+    }
+
+    void OnDestroy()
+    {
+        GenericPlayer.HpChange -= UpdateHpBar;
     }
 
     void Update()
@@ -121,23 +136,46 @@ public class UIManager : MonoBehaviour
 
     void UpdateUI()
     {
-        //A jateko jelenlegi eletenek megjelenitese
+        //A jatekos jelenlegi tapasztalati pontjainak megjelenitese
+        float xpRatio = player.currentXp / player.XpNeededForLvlUp();
+        xpBar.localScale = new Vector2(xpRatio , 1);
+
+        //Ability toltottseg jelzes
+        powerUpIcon.SetActive(!player.abilityOnCd); // TODO ez is lehetne event alapu es csak akkor lenne frissitva ha tenyleges valtozas lenne
+    }
+
+    void UpdateHpBar()
+    {
         float hpMaxWidth = 1.2f * player.GetHpBonus();
         float hpRatio = player.currentHp / player.GetHp();
         hpRatio = Math.Clamp(hpRatio, 0, 1);
 
-        RectTransform rectTransform_hpBarBg = hpBarBg.GetComponent<RectTransform>();
-        rectTransform_hpBarBg.sizeDelta = new Vector2(hpMaxWidth, rectTransform_hpBarBg.sizeDelta.y);
-        RectTransform rectTransform_hpBar = hpBar.GetComponent<RectTransform>();
-        rectTransform_hpBar.sizeDelta = new Vector2(hpMaxWidth * hpRatio, rectTransform_hpBar.sizeDelta.y);
+        hpBarBg.sizeDelta = new Vector2(hpMaxWidth, hpBarBg.sizeDelta.y);
 
-        //A jatekos jelenlegi tapasztalati pontjainak megjelenitese
-        RectTransform rectTransform_xpBar = xpBar.GetComponent<RectTransform>();
-        float xpRatio = player.currentXp / player.XpNeededForLvlUp();
-        rectTransform_xpBar.localScale = new Vector2(xpRatio , 1);
+        StartCoroutine(AnimateBar(hpBar, hpMaxWidth * hpRatio, hpBarMoveSpeed, null));
 
-        //Ability toltottseg jelzes
-        powerUpIcon.SetActive(!player.abilityOnCd); // TODO ez is lehetne event alapu es csak akkor lenne frissitva ha tenyleges valtozas lenne
+        StartCoroutine(AnimateBar(hpBarGhost, hpMaxWidth * hpRatio, hpBarGhostMoveSpeed, _hpBarGhostDelay));
+    }
+
+    IEnumerator AnimateBar(RectTransform rectTransform, float targetWidth, float speed, WaitForSeconds startDelay)
+    {
+        if (startDelay != null)
+            yield return startDelay;
+
+        while(Mathf.Abs(rectTransform.sizeDelta.x - targetWidth) > 0.5f)
+        {
+            Vector2 size = rectTransform.sizeDelta;
+
+            size.x = Mathf.MoveTowards(
+                size.x,
+                targetWidth,
+                speed * Time.deltaTime
+            );
+
+            rectTransform.sizeDelta = size;
+
+            yield return null;
+        }
     }
 
     void UpdateTimer()
@@ -227,11 +265,15 @@ public class UIManager : MonoBehaviour
     {
         Time.timeScale = 0;
         paused = true;
+
+        Cursor.visible = true;
     }
 
     void UnpauseGame()
     {
         Time.timeScale = 1;
         paused = false;
+
+        Cursor.visible = false;
     }
 }
