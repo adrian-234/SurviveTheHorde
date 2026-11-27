@@ -17,7 +17,7 @@ public class Dropbox : MonoBehaviour
     {
         if (!UIManager)
         {
-            UIManager = FindFirstObjectByType<UIManager>();
+            UIManager = FindAnyObjectByType<UIManager>();
         }
 
         material = GetComponent<SpriteRenderer>().material;

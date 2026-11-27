@@ -257,7 +257,7 @@ public abstract class GenericPlayer : MonoBehaviour
 
     void Start()
     {
-        UIManager = FindFirstObjectByType<UIManager>();
+        UIManager = FindAnyObjectByType<UIManager>();
         UIManager.SetPlayer(this);
 
         rb2D = GetComponent<Rigidbody2D>(); // TODO mindegyik csak GetComponent legyen ne gameoject.getcomponent és mindenhez legyen requirement is

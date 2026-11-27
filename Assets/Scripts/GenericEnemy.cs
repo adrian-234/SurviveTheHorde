@@ -23,7 +23,7 @@ public class GenericEnemy : GenericDamage
         if (player == null || UIManager == null)
         {
             player = GameObject.FindGameObjectWithTag("Player");
-            UIManager = FindFirstObjectByType<UIManager>();
+            UIManager = FindAnyObjectByType<UIManager>();
         }
     }
 

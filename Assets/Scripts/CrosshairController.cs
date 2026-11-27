@@ -11,7 +11,7 @@ public class CrosshairController : MonoBehaviour
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
-        UIManager = FindFirstObjectByType<UIManager>();
+        UIManager = FindAnyObjectByType<UIManager>();
     }
 
     // Update is called once per frame

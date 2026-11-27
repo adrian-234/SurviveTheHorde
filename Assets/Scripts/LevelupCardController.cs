@@ -32,7 +32,7 @@ public class LevelupCardController : MonoBehaviour, IPointerEnterHandler, IPoint
         if (!player)
         {
             player = GameObject.FindGameObjectWithTag("Player").GetComponent<GenericPlayer>();
-            UIManager = FindFirstObjectByType<UIManager>();
+            UIManager = FindAnyObjectByType<UIManager>();
             options = GameObject.Find("LevelUpOptions").GetComponent<LevelUpOptions>();
         }
         

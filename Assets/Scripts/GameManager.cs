@@ -48,7 +48,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         Time.timeScale = 1; //Biztosagi okokbol, mert ha kilep a jatekos a pause menuvel kilep es vissza jon egy uj korben akkor a timeScale 0 marad amikor vissza jon
-        UIManager = FindFirstObjectByType<UIManager>();
+        UIManager = FindAnyObjectByType<UIManager>();
 
         dataManager = DataManager.getInstance();
         if (!dataManager) //csak a konnyebb es gyorsabb teszteles miatt kell ez az if

@@ -33,7 +33,7 @@ public class DropboxCardController : MonoBehaviour, IPointerEnterHandler, IPoint
         if (!player)
         {
             player = GameObject.FindGameObjectWithTag("Player").GetComponent<GenericPlayer>();
-            UIManager = FindFirstObjectByType<UIManager>();
+            UIManager = FindAnyObjectByType<UIManager>();
             options = GameObject.Find("DropboxOptions").GetComponent<DropboxOptions>();
 
             //TODO Unity 6.6-al az options.options alapvetően tudna lenni dictionary
