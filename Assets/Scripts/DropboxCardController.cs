@@ -8,7 +8,6 @@ public class DropboxCardController : GenericCardController
     private static DropboxOptions options;
 
     //Egyebek
-    // private static Dictionary<DropboxOption.Rarity, List<DropboxOption>> optionsByRarity = new();
     private List<StatUpgradeValue> currentUpgradeValues;
 
     protected override void InstantiateStaticFields()
@@ -17,15 +16,6 @@ public class DropboxCardController : GenericCardController
         if (!options)
         {
             options = GameObject.Find("DropboxOptions").GetComponent<DropboxOptions>();
-
-            // foreach(DropboxOption.Rarity rarity in Enum.GetValues(typeof(DropboxOption.Rarity)))
-            // {
-            //     optionsByRarity.Add(rarity, new List<DropboxOption>());
-            // }
-            // foreach (DropboxOption option in options.options)
-            // {
-            //     optionsByRarity[option.rarity].Add(option);
-            // }
         }
     }
 
