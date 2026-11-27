@@ -22,7 +22,6 @@ public struct DropboxOption
     }
 
     public string name, description;
-    public Rarity rarity;
     public Sprite imgSrc;
     public List<StatUpgradeValue> statUpgradeValues;
 }
@@ -38,5 +37,5 @@ public class DropboxOptions : MonoBehaviour
     public int rareChance;
     public int legendaryChance;
 
-    public List<DropboxOption> options;
+    [SerializeField] public Dictionary<DropboxOption.Rarity, List<DropboxOption>> options;
 }
