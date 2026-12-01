@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -16,18 +15,12 @@ public class UnlockCharacter : MonoBehaviour
         public GameObject panel;
     }
 
-    private class SaveData
-    {
-        public Dictionary<string, bool> characters = new();
-    }
-
-
 
     public List<CharacterUnlockInfo> characterUnlockInfos;
 
-    private static readonly string FILENAME = "/unlockedCharacters.txt";
+    [SerializeField] private string SaveLocation;
     private DataManager dataManager;
-    private SaveData saveData;
+    private Dictionary<string, bool> characterUnlocks;
 
     void Start()
     {
@@ -36,62 +29,23 @@ public class UnlockCharacter : MonoBehaviour
         LoadAndRefreshUI();
     }
 
-    void LoadSaveData()
-    {
-        string path = Application.persistentDataPath + FILENAME;
-        saveData = new SaveData();
-        if (File.Exists(path))
-        {
-            string[] text = File.ReadAllText(path).Split(";");
-            foreach(string line in text)
-            {
-                string[] tmp = line.Split(",");
-                if (tmp.Length == 2)
-                {
-                    saveData.characters.Add(tmp[0], tmp[1] == "True");
-                }
-            }
-        } else
-        {
-            foreach(CharacterUnlockInfo character in characterUnlockInfos)
-            {
-                saveData.characters.Add(character.name, false);
-            }
-        }
-    }
-
-    void SaveSaveData()
-    {
-        SaveData save;
-        if (saveData == null || saveData.characters.Count == 0)
-        {
-            save = new SaveData();
-            foreach(CharacterUnlockInfo character in characterUnlockInfos)
-            {
-                save.characters.Add(character.name, false);
-            }
-        } else
-        {
-            save = saveData; 
-        }
-
-        string output = "";
-        foreach(var x in saveData.characters)
-        {
-            output += $"{x.Key},{x.Value};";
-        }
-        File.WriteAllText(Application.persistentDataPath + FILENAME, output);
-    }
-
     void LoadAndRefreshUI()
     {
-        LoadSaveData();
+        SaveManager.Load(SaveLocation, out characterUnlocks);
+        if (characterUnlocks == null)
+        {
+            characterUnlocks = new();
+            foreach (var characterUnlockInfo in characterUnlockInfos)
+            {
+                characterUnlocks.Add(characterUnlockInfo.name, false);
+            }
+        }
 
         GameObject.Find("CoinCounterText").GetComponent<TextMeshProUGUI>().text = "Coins: " + dataManager.GetCoins();
 
         foreach(CharacterUnlockInfo info in characterUnlockInfos)
         {
-            if (saveData.characters[info.name])
+            if (characterUnlocks[info.name])
             {
                 Image cardImage = info.cardImage.GetComponent<Image>();
                 cardImage.sprite = info.characterThumbnail;
@@ -111,10 +65,11 @@ public class UnlockCharacter : MonoBehaviour
     {
         foreach(CharacterUnlockInfo info in characterUnlockInfos)
         {
-            if (info.name.ToLower() == characterName.ToLower() && dataManager.SpendCoins(info.unlockCost))
+            if (info.name.ToLower() == characterName.ToLower() && info.unlockCost <= dataManager.GetCoins())
             {
-                saveData.characters[info.name] = true;
-                SaveSaveData();
+                dataManager.SetCoins(dataManager.GetCoins() - info.unlockCost);
+                characterUnlocks[info.name] = true;
+                SaveManager.Save(SaveLocation, characterUnlocks);
                 LoadAndRefreshUI();
             }
         }       

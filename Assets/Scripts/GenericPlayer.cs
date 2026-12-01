@@ -4,23 +4,6 @@ using System;
 
 public abstract class GenericPlayer : MonoBehaviour
 {
-    public enum UpgradableStats{
-        moveSpeed,
-        firerate,
-        reloadSpeed,
-        damage,
-        health,
-        heal,
-        dodge,
-        xpGain,
-        luck,
-        abilityCd,
-        xpPickupRange,
-        projectileCapacity,
-        projectileRange,
-        projectilePen
-    }
-
     //Alap statisztikak (amelyek majd a szazalekos alapon lesznek novelne)
     [SerializeField]
     protected float speed_base, hp_base, heal_base;
@@ -181,50 +164,50 @@ public abstract class GenericPlayer : MonoBehaviour
         ammoPenetrationBonus += bonus;
     }
 
-    public void AddBoostByName(UpgradableStats stat, int bonus)
+    public void AddBoostByName(UpgradablePlayerStats stat, int bonus)
     {
         switch(stat)
         {
-            case UpgradableStats.damage:
+            case UpgradablePlayerStats.damage:
                 AddDamageBonus(bonus);
                 break;
-            case UpgradableStats.health:
+            case UpgradablePlayerStats.health:
                 AddHpBonus(bonus);
                 break;
-            case UpgradableStats.moveSpeed:
+            case UpgradablePlayerStats.moveSpeed:
                 AddSpeedBonus(bonus);
                 break;
-            case UpgradableStats.firerate:
+            case UpgradablePlayerStats.firerate:
                 AddFirerateBonus(bonus);
                 break;
-            case UpgradableStats.reloadSpeed:
+            case UpgradablePlayerStats.reloadSpeed:
                 AddReloadBonus(bonus);
                 break;
-            case UpgradableStats.heal:
+            case UpgradablePlayerStats.heal:
                 AddHealBonus(bonus);
                 break;
-            case UpgradableStats.dodge:
+            case UpgradablePlayerStats.dodge:
                 AddDodgeBonus(bonus);
                 break;
-            case UpgradableStats.xpGain:
+            case UpgradablePlayerStats.xpGain:
                 AddXpGainBonus(bonus);
                 break;
-            case UpgradableStats.luck:
+            case UpgradablePlayerStats.luck:
                 AddLuckBonus(bonus);
                 break;
-            case UpgradableStats.projectileCapacity:
+            case UpgradablePlayerStats.projectileCapacity:
                 AddAmmoCapacityBonus(bonus);
                 break;
-            case UpgradableStats.projectilePen:
+            case UpgradablePlayerStats.projectilePen:
                 AddAmmoPenetraionBonus(bonus);
                 break;
-            case UpgradableStats.abilityCd:
+            case UpgradablePlayerStats.abilityCd:
                 AddAbilityCdBonus(bonus);
                 break;
-            case UpgradableStats.xpPickupRange:
+            case UpgradablePlayerStats.xpPickupRange:
                 AddXpPickupRangeBonus(bonus);
                 break;
-            case UpgradableStats.projectileRange:
+            case UpgradablePlayerStats.projectileRange:
                 AddAmmoRangeBonus(bonus);
                 break;
             default:

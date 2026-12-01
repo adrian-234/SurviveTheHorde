@@ -68,14 +68,17 @@ public class GameManager : MonoBehaviour
             gPlayer.weapon = weapon;
 
             //permanent boostok betöltése
-            PermanentUpgradesData permanentUpgradesData = PermanentUpgradesData.getInstance();
-            Debug.Log($"betoltott fejlesztesek:\n\tdamage{permanentUpgradesData.GetUpgradeBoostByName("Damage")}\n\treload {permanentUpgradesData.GetUpgradeBoostByName("Reload Speed")}\n\tfirerate {permanentUpgradesData.GetUpgradeBoostByName("Firerate")}\n\thp {permanentUpgradesData.GetUpgradeBoostByName("Health")}\n\theal {permanentUpgradesData.GetUpgradeBoostByName("Heal")}\n\tmovespeed {permanentUpgradesData.GetUpgradeBoostByName("Move Speed")}");
-            gPlayer.AddDamageBonus(permanentUpgradesData.GetUpgradeBoostByName("Damage"));
-            gPlayer.AddReloadBonus(permanentUpgradesData.GetUpgradeBoostByName("Reload Speed"));
-            gPlayer.AddFirerateBonus(permanentUpgradesData.GetUpgradeBoostByName("Firerate"));
-            gPlayer.AddHpBonus(permanentUpgradesData.GetUpgradeBoostByName("Health"));
-            gPlayer.AddHealBonus(permanentUpgradesData.GetUpgradeBoostByName("Heal"));
-            gPlayer.AddSpeedBonus(permanentUpgradesData.GetUpgradeBoostByName("Move Speed"));
+            string debugMsg = "Betoltott fejlesztesek:";
+            foreach (var item in dataManager.permanentUpgradeValues) 
+            {
+                debugMsg += "\n" + item.Key + ": " + dataManager.GetUpgradeBoostByName(item.Key);
+            }
+            Debug.Log(debugMsg);
+
+            foreach(var upgrade in dataManager.permanentUpgradeLevels.Keys)
+            {
+                gPlayer.AddBoostByName(upgrade, dataManager.GetUpgradeBoostByName(upgrade));
+            }
         }
 
         if (_enemySpawnCd == null || _dropboxSpawnCd == null)

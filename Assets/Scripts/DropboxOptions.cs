@@ -5,7 +5,7 @@ using System.Collections.Generic;
 [Serializable]
 public struct StatUpgradeValue
 {
-    public GenericPlayer.UpgradableStats stat;
+    public UpgradablePlayerStats stat;
     public int value;
 }
 

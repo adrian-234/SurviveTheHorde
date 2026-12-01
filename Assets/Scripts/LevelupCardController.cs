@@ -5,7 +5,7 @@ public class LevelupCardController : GenericCardController
     private static LevelUpOptions options;
 
     //Egyebek
-    private GenericPlayer.UpgradableStats currentUpgrade;
+    private UpgradablePlayerStats currentUpgrade;
     private int currentUpgradeValue;
 
     protected override void InstantiateStaticFields()

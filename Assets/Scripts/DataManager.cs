@@ -1,28 +1,44 @@
 using UnityEngine;
-using System.IO;
 using System;
+using System.Collections.Generic;
 
 public class DataManager : MonoBehaviour
 {
     [Serializable]
-    private class CoinSave
+    public class ValuesWrapper
     {
-        public int coinAmount;
+        public List<int> levelCosts;
+        public List<int> upgradeValues;
 
-        public CoinSave(int coins)
+        public int MaxLevel()
         {
-            coinAmount = coins;
+            return Math.Min(levelCosts.Count, upgradeValues.Count);
         }
     }
 
-    private static DataManager instance;
     public int selectedCharacterId;
     public int selectedWeaponId;
+    [SerializeField] public Dictionary<UpgradablePlayerStats, ValuesWrapper> permanentUpgradeValues;
+    [NonSerialized] public Dictionary<UpgradablePlayerStats, int> permanentUpgradeLevels;
     private int coins = 0;
+    private static readonly string COINSFILENAME = "Coins.json";
+    private static readonly string PERMANENTUPGRADESFILENAME = "PermanentUpgrades.json";
+    private static DataManager instance;
 
     void Start()
     {
-        LoadSavedCoins();
+        SaveManager.Load(COINSFILENAME, out coins);
+
+        SaveManager.Load(PERMANENTUPGRADESFILENAME, out permanentUpgradeLevels);
+        permanentUpgradeLevels ??= new()
+        {
+            {UpgradablePlayerStats.damage, 0},
+            {UpgradablePlayerStats.reloadSpeed, 0},
+            {UpgradablePlayerStats.moveSpeed, 0},
+            {UpgradablePlayerStats.health, 0},
+            {UpgradablePlayerStats.heal, 0},
+            {UpgradablePlayerStats.firerate, 0},
+        };
     }
 
     void Awake()
@@ -48,46 +64,29 @@ public class DataManager : MonoBehaviour
 
     public void SetCoins(int newAmount)
     {
-        if (newAmount < 0)
-        {
-            return;
-        }
-
-        coins = newAmount;
-        SaveCoins();
+        coins = Math.Max(0, newAmount);
+        
+        SaveManager.Save(COINSFILENAME, coins);
     }
 
-    public bool SpendCoins(int amount)
+    public void SavePermanentUpgrades()
     {
-        if (amount <= coins)
-        {
-            SetCoins(coins - amount);
-            return true;
-        }
-        return false;
+        SaveManager.Save(PERMANENTUPGRADESFILENAME, permanentUpgradeLevels);
     }
 
-    private void SaveCoins()
+    public int GetUpgradeBoostByName(UpgradablePlayerStats name)
     {
-        CoinSave save = new CoinSave(coins);
+        ValuesWrapper upgrade = permanentUpgradeValues[name];
+        int level = permanentUpgradeLevels[name];
 
-        string json = JsonUtility.ToJson(save);
-  
-        File.WriteAllText(Application.persistentDataPath + "/coins.json", json);
-    }
-
-    public void LoadSavedCoins()
-    {
-        string path = Application.persistentDataPath + "/coins.json";
-        if (File.Exists(path))
+        try
         {
-            string json = File.ReadAllText(path);
-            CoinSave data = JsonUtility.FromJson<CoinSave>(json);
-
-            instance.coins = data.coinAmount;
-        } else
+        return level == 0 ? 0 : upgrade.upgradeValues[level - 1];
+            
+        } catch (Exception e)
         {
-            instance.coins = 0;
+            Debug.Log("name: " + name + "    level connected to name: " + level + "   values length: " + upgrade.upgradeValues.Count);
+            throw e;
         }
     }
 }

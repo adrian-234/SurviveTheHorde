@@ -5,16 +5,14 @@ using UnityEngine.UI;
 public class PermanentUpgradesSceneController : MonoBehaviour
 {
     private DataManager dataManager;
-    private PermanentUpgradesData upgradesData;
 
     void Start()
     {
         dataManager = DataManager.getInstance();
-        upgradesData = PermanentUpgradesData.getInstance();
 
-        if (!dataManager || !upgradesData)
+        if (!dataManager)
         {
-            Debug.LogError("Nem sikerult beallitani valamelyik data kezelot.");
+            Debug.LogError("Nem sikerult beallitani a DataManagert.");
         } else
         {
             LoadUI();
@@ -26,10 +24,10 @@ public class PermanentUpgradesSceneController : MonoBehaviour
         GameObject.Find("CoinCounterText").GetComponent<TextMeshProUGUI>().text = "Coins: " + dataManager.GetCoins();
 
         foreach (GameObject card in GameObject.FindGameObjectsWithTag("PermanentUpgradeCard")) {
-            string name = card.GetComponentInChildren<TextMeshProUGUI>().text;
+            UpgradablePlayerStats name = card.GetComponentInChildren<TextMeshProUGUI>().text.MatchToUpgradableStats();
             Debug.Log("card name: " + name);
 
-            int upgradeLevel = upgradesData.GetUpgradeLevelByName(name);
+            int upgradeLevel = dataManager.permanentUpgradeLevels[name];
             
             Transform indicators = card.transform.Find("Indicators");
             for (int i = 0; i < upgradeLevel && i < indicators.childCount; i++)
@@ -38,19 +36,13 @@ public class PermanentUpgradesSceneController : MonoBehaviour
             }
 
             Transform btn = card.transform.Find("Button");
-            if (upgradeLevel == 3)
+            if (upgradeLevel == dataManager.permanentUpgradeValues[name].MaxLevel())
             {
                 btn.GetChild(0).GetComponent<TextMeshProUGUI>().text = "MAX";
             } else
             {
-                PermanentUpgrade upgrade = upgradesData.GetUpgradeByName(name);
-                if (upgrade.levelCosts != null)
-                {
-                    btn.GetChild(0).GetComponent<TextMeshProUGUI>().text = upgrade.levelCosts[upgradeLevel] + " coin";
-                } else
-                {
-                    Debug.LogError("Nem talalt upgrade tipus: " + name);
-                }
+                DataManager.ValuesWrapper upgrade = dataManager.permanentUpgradeValues[name];
+                btn.GetChild(0).GetComponent<TextMeshProUGUI>().text = upgrade.levelCosts[upgradeLevel] + " coin";
             }
 
             btn.GetComponent<Button>().onClick.RemoveAllListeners();
@@ -58,40 +50,22 @@ public class PermanentUpgradesSceneController : MonoBehaviour
         }
     }
 
-    public void BuyUpgrade(string name)
+    public void BuyUpgrade(UpgradablePlayerStats name)
     {
-        int upgradeLevel = upgradesData.GetUpgradeLevelByName(name);
+        int upgradeLevel = dataManager.permanentUpgradeLevels[name];
+        int maxLevel = dataManager.permanentUpgradeValues[name].MaxLevel();
 
-        if (upgradeLevel >= 3)
+        if (upgradeLevel >= maxLevel)
         {
             return;
         }
 
-        int upgradeCost = upgradesData.GetUpgradeByName(name).levelCosts[upgradeLevel];
-        if (upgradesData.GetUpgradeLevelByName(name) < 3 && dataManager.GetCoins() >= upgradeCost)
+        int upgradeCost = dataManager.permanentUpgradeValues[name].levelCosts[upgradeLevel];
+        if (dataManager.permanentUpgradeLevels[name] < maxLevel && dataManager.GetCoins() >= upgradeCost)
         {
-            switch(name) {
-                case "Damage":
-                    upgradesData.damageUpgradeLevel += 1;
-                    break;
-                case "Reload Speed":
-                    upgradesData.reloadSpeedUpgradeLevel += 1;
-                    break;
-                case "Firerate":
-                    upgradesData.firerateUpgradeLevel += 1;
-                    break;
-                case "Health":
-                    upgradesData.healthUpgradeLevel += 1;
-                    break;
-                case "Heal":
-                    upgradesData.healUpgradeLevel += 1;
-                    break;
-                case "Move Speed":
-                    upgradesData.moveSpeedUpgradeLevel += 1;
-                    break;
-            }
+            dataManager.permanentUpgradeLevels[name] += 1;
 
-            upgradesData.SavePermanentUpgrades();
+            dataManager.SavePermanentUpgrades();
             dataManager.SetCoins(dataManager.GetCoins() - upgradeCost);
             LoadUI();
         }

@@ -49,8 +49,6 @@ public class UIManager : MonoBehaviour
         timer = GameObject.Find("Timer");
         powerUpIcon = GameObject.Find("PowerUpIcon");
 
-        GenericPlayer.HpChange += UpdateHpBar;
-
         Cursor.visible = false;
 
         InvokeRepeating(nameof(UpdateTimer), 1f, 1f);
@@ -82,6 +80,8 @@ public class UIManager : MonoBehaviour
     public void SetPlayer(GenericPlayer player)
     {
         this.player = player;
+
+        GenericPlayer.HpChange += UpdateHpBar;
     }
 
     public void OpenClosePauseMenu()

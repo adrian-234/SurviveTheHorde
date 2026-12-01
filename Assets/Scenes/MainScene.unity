@@ -369,7 +369,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -731,6 +731,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -788,6 +789,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DataManager
   selectedCharacterId: 0
+  selectedWeaponId: 0
+  permanentUpgradeValues:
+  - key: 3
+    value:
+      levelCosts: 140000002300000032000000i
+      upgradeValues: 080000000f00000014000000i
+  - key: 2
+    value:
+      levelCosts: 0f0000001900000028000000i
+      upgradeValues: 080000001200000019000000i
+  - key: 0
+    value:
+      levelCosts: 0f0000001900000028000000i
+      upgradeValues: 050000000a00000012000000i
+  - key: 4
+    value:
+      levelCosts: 140000002300000032000000i
+      upgradeValues: 080000001000000014000000i
+  - key: 5
+    value:
+      levelCosts: 0f0000001900000023000000i
+      upgradeValues: 050000000a0000000f000000i
+  - key: 1
+    value:
+      levelCosts: 140000001e00000028000000i
+      upgradeValues: 080000001000000014000000i
 --- !u!4 &1332465856
 Transform:
   m_ObjectHideFlags: 0
@@ -1068,29 +1095,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PermanentUpgradesData
   permanentUpgrades:
   - name: Damage
-    levelCosts: 140000002300000032000000
-    upgradeValues: 080000000f00000014000000
+    levelCosts: 140000002300000032000000i
+    upgradeValues: 080000000f00000014000000i
   - name: Reload Speed
-    levelCosts: 0f0000001900000028000000
-    upgradeValues: 080000001000000019000000
+    levelCosts: 0f0000001900000028000000i
+    upgradeValues: 080000001000000019000000i
   - name: Move Speed
-    levelCosts: 0f0000001900000028000000
-    upgradeValues: 050000000c00000012000000
+    levelCosts: 0f0000001900000028000000i
+    upgradeValues: 050000000c00000012000000i
   - name: Health
-    levelCosts: 140000002300000032000000
-    upgradeValues: 080000001000000014000000
+    levelCosts: 140000002300000032000000i
+    upgradeValues: 080000001000000014000000i
   - name: Heal
-    levelCosts: 0f0000001900000023000000
-    upgradeValues: 04000000080000000c000000
+    levelCosts: 0f0000001900000023000000i
+    upgradeValues: 04000000080000000c000000i
   - name: Firerate
-    levelCosts: 140000001e00000028000000
-    upgradeValues: 080000001000000014000000
-  damageUpgradeLevel: 0
-  reloadSpeedUpgradeLevel: 0
-  moveSpeedUpgradeLevel: 0
-  healthUpgradeLevel: 0
-  healUpgradeLevel: 0
-  firerateUpgradeLevel: 0
+    levelCosts: 140000001e00000028000000i
+    upgradeValues: 080000001000000014000000i
 --- !u!4 &1960627090
 Transform:
   m_ObjectHideFlags: 0
