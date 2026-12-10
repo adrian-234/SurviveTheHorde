@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6835906352901013689}
   - component: {fileID: 1602265795978446114}
   - component: {fileID: 4276671401639068577}
+  - component: {fileID: 6007133162461975555}
   m_Layer: 5
   m_Name: UpgradeOptionCard
   m_TagString: Untagged
@@ -141,9 +142,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5798cfe8552942e42bf360ec6c50985f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelupCardController
-  TitleMoveSpeed: 20
-  TitleAnimationStartDelay: 1
-  TitleEndWaitTime: 0.5
 --- !u!95 &4276671401639068577
 Animator:
   serializedVersion: 7
@@ -166,6 +164,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6007133162461975555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200700048674593394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81be40b6802c854499096264d9fe8476, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoscrollTitle
+  TitleMoveSpeed: 23
+  TitleAnimationStartDelay: 0.5
+  TitleEndWaitTime: 0.3
 --- !u!1 &1670417621930690728
 GameObject:
   m_ObjectHideFlags: 0

@@ -4,8 +4,17 @@ using UnityEngine.SceneManagement;
 
 public class SceneChanger : MonoBehaviour
 {
+    public enum Scenes
+    {
+        MainScene = 0,
+        UpgradesScene = 1,
+        CharacterSelecter = 3,
+        WeaponSelector = 4,
+        GameScene = 2,
+    }
+
     private Button button;
-    public int targetSceneId;  
+    public Scenes targetScene;  
     public bool setTimeScaleTo1 = false;
 
     void Start()
@@ -20,6 +29,6 @@ public class SceneChanger : MonoBehaviour
             Time.timeScale = 1;
         }
 
-        SceneManager.LoadScene(targetSceneId);
+        SceneManager.LoadScene((int)targetScene);
     }
 }

@@ -1450,6 +1450,7 @@ GameObject:
   - component: {fileID: 2296350314781044623}
   - component: {fileID: 6306360208499801120}
   - component: {fileID: 1786188760493840567}
+  - component: {fileID: 5295855864692007638}
   m_Layer: 5
   m_Name: PermanentUpgradeOptionCard
   m_TagString: PermanentUpgradeCard
@@ -1564,6 +1565,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5295855864692007638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6670347853768882887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81be40b6802c854499096264d9fe8476, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoscrollTitle
+  TitleMoveSpeed: 23
+  TitleAnimationStartDelay: 0.5
+  TitleEndWaitTime: 0.3
 --- !u!1 &6702297503554945955
 GameObject:
   m_ObjectHideFlags: 0

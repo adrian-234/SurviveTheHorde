@@ -53,12 +53,6 @@ public class DropboxCardController : GenericCardController
             return;
         }
 
-        if (currentCoroutine != null)
-        {
-            StopCoroutine(currentCoroutine);
-            currentCoroutine = null;
-        }
-
         DropboxOption.Rarity rarityClass = GetRandomRarity();
         switch(rarityClass)
         {
@@ -94,8 +88,6 @@ public class DropboxCardController : GenericCardController
         texts[0].ForceMeshUpdate();
 
         animator.SetTrigger("Flip");
-
-        currentCoroutine = StartCoroutine(AnimateTitle());
     }
 
     protected override void ApplySelected()

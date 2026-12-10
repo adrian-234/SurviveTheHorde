@@ -480,8 +480,16 @@ PrefabInstance:
       value: Upgrades
       objectReference: {fileID: 0}
     - target: {fileID: 6777629034414969206, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
+      propertyPath: targetScene
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6777629034414969206, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
       propertyPath: targetSceneId
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6777629034414969206, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
+      propertyPath: targetSceneName
+      value: UpgradesScene
       objectReference: {fileID: 0}
     - target: {fileID: 6986578130023924974, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
       propertyPath: m_SizeDelta.x
@@ -1160,6 +1168,14 @@ PrefabInstance:
     - target: {fileID: 1953382934920712396, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6777629034414969206, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
+      propertyPath: targetScene
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6777629034414969206, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
+      propertyPath: targetSceneName
+      value: CharacterSelecterNew
       objectReference: {fileID: 0}
     - target: {fileID: 6986578130023924974, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
       propertyPath: m_SizeDelta.x

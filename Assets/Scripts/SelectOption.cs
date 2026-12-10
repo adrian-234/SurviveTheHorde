@@ -30,12 +30,12 @@ public class SelectOption : MonoBehaviour
         {
             dataManager.selectedCharacterId = id;
 
-            SceneManager.LoadScene(5); // WeaponSelectorScene == 5
+            SceneManager.LoadScene((int)SceneChanger.Scenes.WeaponSelector);
         } else if (optionType == SelectOptions.weapon)
         {
             dataManager.selectedWeaponId = id;
 
-            SceneManager.LoadScene(3); // GameScene == 3
+            SceneManager.LoadScene((int)SceneChanger.Scenes.GameScene);
         }
         
     }

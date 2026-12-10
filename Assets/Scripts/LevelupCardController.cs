@@ -23,12 +23,6 @@ public class LevelupCardController : GenericCardController
             return;
         }
 
-        if (currentCoroutine != null)
-        {
-            StopCoroutine(currentCoroutine);
-            currentCoroutine = null;
-        }
-
         int upgradeId = Random.Range(0, options.options.Count);
         int rarity = Random.Range(0, 100);
         rarity += player.GetLuck();
@@ -67,8 +61,6 @@ public class LevelupCardController : GenericCardController
         texts[0].ForceMeshUpdate();
 
         animator.SetTrigger("Flip");
-
-        currentCoroutine = StartCoroutine(AnimateTitle());
     }
 
     protected override void ApplySelected()

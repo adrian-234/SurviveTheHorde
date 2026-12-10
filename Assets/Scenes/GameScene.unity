@@ -9229,6 +9229,10 @@ PrefabInstance:
       value: Restart
       objectReference: {fileID: 0}
     - target: {fileID: 6777629034414969206, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
+      propertyPath: targetScene
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6777629034414969206, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
       propertyPath: targetSceneId
       value: 3
       objectReference: {fileID: 0}

@@ -732,7 +732,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3e80c2c70db8fb4f86e78f6c27e2eba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneChanger
-  targetSceneId: 0
+  targetScene: 0
   setTimeScaleTo1: 0
 --- !u!114 &493597956
 MonoBehaviour:
