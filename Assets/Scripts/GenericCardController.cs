@@ -2,8 +2,6 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
-using System.Collections;
-using System;
 
 public abstract class GenericCardController : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {

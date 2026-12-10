@@ -176,9 +176,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81be40b6802c854499096264d9fe8476, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AutoscrollTitle
-  TitleMoveSpeed: 23
-  TitleAnimationStartDelay: 0.5
-  TitleEndWaitTime: 0.3
+  moveSpeed: 23
+  animationStartDelay: 0.5
+  endWaitTime: 0.3
+  title: {fileID: 0}
+  titleMask: {fileID: 0}
 --- !u!1 &1670417621930690728
 GameObject:
   m_ObjectHideFlags: 0
