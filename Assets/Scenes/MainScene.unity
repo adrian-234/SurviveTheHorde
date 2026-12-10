@@ -233,35 +233,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 378132874740201022, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
+    - {fileID: 6777629034414969206, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8904360108343013841, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 690636684055597121, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 23547107}
+      addedObject: {fileID: 1276846235}
   m_SourcePrefab: {fileID: 100100000, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
 --- !u!224 &23547105 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1953382934920712396, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
   m_PrefabInstance: {fileID: 23547104}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &23547106 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8904360108343013841, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
-  m_PrefabInstance: {fileID: 23547104}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &23547107
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 23547106}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c04036b66c7b5b4bbf90c17d0df90c9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ExitGame
 --- !u!1 &263564881
 GameObject:
   m_ObjectHideFlags: 0
@@ -494,6 +478,10 @@ PrefabInstance:
     - target: {fileID: 3151659214247096694, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
       propertyPath: m_text
       value: Upgrades
+      objectReference: {fileID: 0}
+    - target: {fileID: 6777629034414969206, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
+      propertyPath: targetSceneId
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6986578130023924974, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
       propertyPath: m_SizeDelta.x
@@ -759,6 +747,23 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &1276846231 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 690636684055597121, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
+  m_PrefabInstance: {fileID: 23547104}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1276846235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1276846231}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c04036b66c7b5b4bbf90c17d0df90c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExitGame
 --- !u!1 &1332465854
 GameObject:
   m_ObjectHideFlags: 0
@@ -1064,69 +1069,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1864795534}
   m_CullTransparentMesh: 1
---- !u!1 &1960627088
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1960627090}
-  - component: {fileID: 1960627089}
-  m_Layer: 0
-  m_Name: PermanentUpgradesData
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1960627089
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1960627088}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b8427396e21b7b24bbc41f100a440dcc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PermanentUpgradesData
-  permanentUpgrades:
-  - name: Damage
-    levelCosts: 140000002300000032000000i
-    upgradeValues: 080000000f00000014000000i
-  - name: Reload Speed
-    levelCosts: 0f0000001900000028000000i
-    upgradeValues: 080000001000000019000000i
-  - name: Move Speed
-    levelCosts: 0f0000001900000028000000i
-    upgradeValues: 050000000c00000012000000i
-  - name: Health
-    levelCosts: 140000002300000032000000i
-    upgradeValues: 080000001000000014000000i
-  - name: Heal
-    levelCosts: 0f0000001900000023000000i
-    upgradeValues: 04000000080000000c000000i
-  - name: Firerate
-    levelCosts: 140000001e00000028000000i
-    upgradeValues: 080000001000000014000000i
---- !u!4 &1960627090
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1960627088}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 584.77747, y: 289.39612, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &8630794492563975301
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1135,6 +1077,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1357198421}
     m_Modifications:
+    - target: {fileID: 378132874740201022, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1953382934920712396, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1223,6 +1169,14 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7944207692606271146, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8435944019674960957, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8904360108343013841, guid: 505f0cb60ce35a64f93ff0220054fd8a, type: 3}
       propertyPath: m_Name
       value: Start
@@ -1245,4 +1199,3 @@ SceneRoots:
   - {fileID: 1239195431}
   - {fileID: 1538381966}
   - {fileID: 1332465856}
-  - {fileID: 1960627090}

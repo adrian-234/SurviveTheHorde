@@ -30,15 +30,14 @@ public class DataManager : MonoBehaviour
         SaveManager.Load(COINSFILENAME, out coins);
 
         SaveManager.Load(PERMANENTUPGRADESFILENAME, out permanentUpgradeLevels);
-        permanentUpgradeLevels ??= new()
+        if (permanentUpgradeLevels == null)
         {
-            {UpgradablePlayerStats.damage, 0},
-            {UpgradablePlayerStats.reloadSpeed, 0},
-            {UpgradablePlayerStats.moveSpeed, 0},
-            {UpgradablePlayerStats.health, 0},
-            {UpgradablePlayerStats.heal, 0},
-            {UpgradablePlayerStats.firerate, 0},
-        };
+            permanentUpgradeLevels = new();
+            foreach(UpgradablePlayerStats stat in permanentUpgradeValues.Keys)
+            {
+                permanentUpgradeLevels.Add(stat, 0);
+            }
+        }
     }
 
     void Awake()
@@ -79,14 +78,6 @@ public class DataManager : MonoBehaviour
         ValuesWrapper upgrade = permanentUpgradeValues[name];
         int level = permanentUpgradeLevels[name];
 
-        try
-        {
         return level == 0 ? 0 : upgrade.upgradeValues[level - 1];
-            
-        } catch (Exception e)
-        {
-            Debug.Log("name: " + name + "    level connected to name: " + level + "   values length: " + upgrade.upgradeValues.Count);
-            throw e;
-        }
     }
 }

@@ -59,7 +59,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -100,7 +102,7 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
-    buildTarget: WebGL
+    buildTarget: WindowsStoreApps
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -119,9 +121,9 @@ TextureImporter:
       name: Dodge_0
       rect:
         serializedVersion: 2
-        x: 18
+        x: 12
         y: 0
-        width: 32
+        width: 37
         height: 80
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -141,9 +143,9 @@ TextureImporter:
       name: Dodge_1
       rect:
         serializedVersion: 2
-        x: 33
-        y: 19
-        width: 41
+        x: 29
+        y: 13
+        width: 40
         height: 41
       alignment: 0
       pivot: {x: 0, y: 0}

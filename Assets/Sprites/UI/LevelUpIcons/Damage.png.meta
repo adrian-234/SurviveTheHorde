@@ -5,6 +5,12 @@ TextureImporter:
   - first:
       213: -7854629474860912292
     second: Damage_0
+  - first:
+      213: -6941875414966023432
+    second: Damage_1
+  - first:
+      213: -5657879152074187224
+    second: Damage_2
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -56,7 +62,9 @@ TextureImporter:
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
+  spriteTessellationMethod: 0
   spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
@@ -97,7 +105,7 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
-    buildTarget: WebGL
+    buildTarget: WindowsStoreApps
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
@@ -116,10 +124,10 @@ TextureImporter:
       name: Damage_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 80
-        height: 80
+        x: 54
+        y: 65
+        width: 21
+        height: 15
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,6 +138,50 @@ TextureImporter:
       bones: []
       spriteID: c513a94bb10cef290800000000000000
       internalID: -7854629474860912292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage_1
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 51
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8facee7f61189af90800000000000000
+      internalID: -6941875414966023432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage_2
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 0
+        width: 63
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82e978e43ec2b71b0800000000000000
+      internalID: -5657879152074187224
       vertices: []
       indices: 
       edges: []
@@ -149,6 +201,8 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       Damage_0: -7854629474860912292
+      Damage_1: -6941875414966023432
+      Damage_2: -5657879152074187224
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

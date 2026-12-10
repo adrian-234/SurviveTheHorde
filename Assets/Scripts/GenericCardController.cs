@@ -50,8 +50,8 @@ public abstract class GenericCardController : MonoBehaviour, IPointerEnterHandle
         
         Image[] images = gameObject.GetComponentsInChildren<Image>();
         titleBg = images[1];
-        image = images[8];
-        divider = images[9];
+        image = images[5];
+        divider = images[6];
 
         animator = gameObject.GetComponent<Animator>();
 

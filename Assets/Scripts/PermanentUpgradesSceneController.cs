@@ -25,7 +25,6 @@ public class PermanentUpgradesSceneController : MonoBehaviour
 
         foreach (GameObject card in GameObject.FindGameObjectsWithTag("PermanentUpgradeCard")) {
             UpgradablePlayerStats name = card.GetComponentInChildren<TextMeshProUGUI>().text.MatchToUpgradableStats();
-            Debug.Log("card name: " + name);
 
             int upgradeLevel = dataManager.permanentUpgradeLevels[name];
             
@@ -38,11 +37,11 @@ public class PermanentUpgradesSceneController : MonoBehaviour
             Transform btn = card.transform.Find("Button");
             if (upgradeLevel == dataManager.permanentUpgradeValues[name].MaxLevel())
             {
-                btn.GetChild(0).GetComponent<TextMeshProUGUI>().text = "MAX";
+                btn.GetChild(1).GetComponent<TextMeshProUGUI>().text = "MAX";
             } else
             {
                 DataManager.ValuesWrapper upgrade = dataManager.permanentUpgradeValues[name];
-                btn.GetChild(0).GetComponent<TextMeshProUGUI>().text = upgrade.levelCosts[upgradeLevel] + " coin";
+                btn.GetChild(1).GetComponent<TextMeshProUGUI>().text = upgrade.levelCosts[upgradeLevel] + " coin";
             }
 
             btn.GetComponent<Button>().onClick.RemoveAllListeners();
